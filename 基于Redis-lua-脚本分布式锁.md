@@ -1,7 +1,7 @@
 ### 通过调用tryIssuingAcquire方法，传入不同的业务ID，获取不同的限流令牌即可,参考一下代码实现
 
 ***
-`@Slf4j
+`
 public class RedisLock {
     private static final String LOCK_SCRIPT = "local current = redis.call('setnx',KEYS[1],ARGV[1]); if current == 1 then redis.call('expire',KEYS[1],ARGV[2]) end; return current";
     private static final String UNLOCK_SCRIPT = "if redis.call('get',KEYS[1]) == ARGV[1] then return redis.call('del',KEYS[1]) else return 0 end";
